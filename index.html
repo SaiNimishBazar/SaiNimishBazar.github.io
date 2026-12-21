@@ -4,26 +4,49 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Sai Nimish Bazar · CS + ECE @ Rutgers</title>
-<meta name="description" content="Sai Nimish Bazar — Computer Science and Electrical & Computer Engineering student at Rutgers University–New Brunswick. Software, embedded systems and digital design." />
+<meta name="description" content="Sai Nimish Bazar — Computer Science and Electrical &amp; Computer Engineering student at Rutgers University–New Brunswick. Software, embedded systems and digital design." />
+<link rel="canonical" href="https://sainimishbazar.github.io/" />
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Ctext x='50%25' y='54%25' dominant-baseline='middle' text-anchor='middle' font-family='monospace' font-weight='700' font-size='32' fill='%23e6edf3'%3Es%3Ctspan fill='%232fd4a3'%3E.%3C/tspan%3Eb%3C/text%3E%3C/svg%3E" />
+
+<!-- Open Graph -->
+<meta property="og:type" content="website" />
+<meta property="og:url" content="https://sainimishbazar.github.io/" />
+<meta property="og:title" content="Sai Nimish Bazar · CS + ECE @ Rutgers" />
+<meta property="og:description" content="Sai Nimish Bazar — Computer Science and Electrical &amp; Computer Engineering student at Rutgers University–New Brunswick. Software, embedded systems and digital design." />
+<!-- TODO: Add og:image once a social preview image (e.g., 1200x630 og-image.png) is added to the repo root:
+<meta property="og:image" content="https://sainimishbazar.github.io/og-image.png" />
+-->
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary" />
+<meta name="twitter:title" content="Sai Nimish Bazar · CS + ECE @ Rutgers" />
+<meta name="twitter:description" content="Sai Nimish Bazar — Computer Science and Electrical &amp; Computer Engineering student at Rutgers University–New Brunswick. Software, embedded systems and digital design." />
+<!-- TODO: Switch twitter:card to summary_large_image and add twitter:image once og-image.png is ready:
+<meta name="twitter:image" content="https://sainimishbazar.github.io/og-image.png" />
+-->
+
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <style>
   :root{
     --bg:#0b0f14; --panel:#121821; --line:#1f2a36; --text:#e6edf3; --muted:#8b98a8;
-    --accent:#2fd4a3; --accent2:#5aa9ff; --radius:14px;
+    --accent:#2fd4a3; --accent-ink:#04140e; --accent2:#5aa9ff; --radius:14px;
   }
   @media (prefers-color-scheme: light){
-    :root{ --bg:#f7f8fa; --panel:#ffffff; --line:#e3e8ee; --text:#0f1720; --muted:#5b6876; --accent:#0e9f76; --accent2:#2563eb; }
+    :root{ --bg:#f7f8fa; --panel:#ffffff; --line:#e3e8ee; --text:#0f1720; --muted:#5b6876; --accent:#087a58; --accent-ink:#ffffff; --accent2:#2563eb; }
   }
   *{box-sizing:border-box;margin:0;padding:0}
   html{scroll-behavior:smooth}
   body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.6;font-size:16px}
   a{color:inherit}
+  a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:6px}
+  .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
+  .skip-link:focus{position:fixed;left:16px;top:12px;width:auto;height:auto;z-index:100;padding:10px 16px;border-radius:8px;background:var(--accent);color:var(--accent-ink);font-weight:600;text-decoration:none}
   .wrap{max-width:960px;margin:0 auto;padding:0 24px}
   nav{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 85%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  nav .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
-  .logo{font-family:"JetBrains Mono",monospace;font-weight:500;text-decoration:none}
+  nav .wrap{display:flex;justify-content:space-between;align-items:center;min-height:60px;gap:16px}
+  .logo{font-family:"JetBrains Mono",monospace;font-weight:500;text-decoration:none;white-space:nowrap}
   .logo span{color:var(--accent)}
   nav ul{display:flex;gap:22px;list-style:none}
   nav ul a{text-decoration:none;color:var(--muted);font-size:14px}
@@ -33,20 +56,23 @@
   .kicker{font-family:"JetBrains Mono",monospace;color:var(--accent);font-size:14px;margin-bottom:14px}
   h1{font-family:"Space Grotesk",sans-serif;font-size:clamp(40px,7vw,68px);line-height:1.05;letter-spacing:-.02em;margin-bottom:20px}
   .lead{font-size:19px;color:var(--muted);max-width:620px;margin-bottom:32px}
-  .lead b{color:var(--text);font-weight:600}
+  .lead strong{color:var(--text);font-weight:600}
   .btns{display:flex;gap:12px;flex-wrap:wrap}
-  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel)}
-  .btn.primary{background:var(--accent);color:#04140e;border-color:var(--accent)}
-  .btn:hover{transform:translateY(-1px)}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:10px;text-decoration:none;font-weight:600;font-size:15px;border:1px solid var(--line);background:var(--panel);transition:transform .15s ease,border-color .15s ease}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+  .btn:hover{transform:translateY(-1px);border-color:var(--muted)}
+  .btn.primary:hover{border-color:var(--accent)}
   section{padding:64px 0;border-top:1px solid var(--line)}
+  section[id]{scroll-margin-top:76px}
   h2{font-family:"Space Grotesk",sans-serif;font-size:28px;margin-bottom:28px;display:flex;align-items:center;gap:12px}
   h2 .n{font-family:"JetBrains Mono",monospace;font-size:14px;color:var(--accent);font-weight:400}
   .about{display:grid;grid-template-columns:1.4fr 1fr;gap:32px}
   .about p{color:var(--muted);margin-bottom:14px}
   .facts{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:20px;font-size:15px}
-  .facts div{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line)}
+  .facts div{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:4px 12px;padding:8px 0;border-bottom:1px dashed var(--line)}
   .facts div:last-child{border:0}
-  .facts span:first-child{color:var(--muted)}
+  .facts dt{color:var(--muted)}
+  .facts dd{margin:0;text-align:right}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);padding:26px;margin-bottom:18px}
   .card-top{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:8px}
   .card h3{font-family:"Space Grotesk",sans-serif;font-size:21px}
@@ -58,21 +84,36 @@
   .tag{font-family:"JetBrains Mono",monospace;font-size:12px;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--accent2)}
   .links{display:flex;gap:16px;margin-top:16px;font-size:14px;font-weight:600}
   .links a{color:var(--accent);text-decoration:none}
+  .links a:hover{text-decoration:underline;text-underline-offset:3px}
   .skills{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:16px}
   .skills .card{margin:0}
-  .skills h4{font-size:14px;font-family:"JetBrains Mono",monospace;color:var(--accent);margin-bottom:12px;font-weight:500}
+  .skills h3{font-size:14px;font-family:"JetBrains Mono",monospace;color:var(--accent);margin-bottom:12px;font-weight:500}
   .contact{text-align:center}
   .contact p{color:var(--muted);max-width:520px;margin:0 auto 26px}
   .contact .btns{justify-content:center}
   footer{padding:28px 0;color:var(--muted);font-size:13px;text-align:center;border-top:1px solid var(--line)}
-  @media (max-width:720px){ .about{grid-template-columns:1fr} nav ul{display:none} header{padding:64px 0 48px} }
+  @media (max-width:720px){
+    nav .wrap{padding:12px 24px;flex-wrap:wrap;gap:8px 18px}
+    nav ul{gap:14px;flex-wrap:wrap}
+    .about{grid-template-columns:1fr}
+    header{padding:64px 0 48px}
+    section{padding:48px 0}
+    section[id]{scroll-margin-top:96px}
+  }
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto}
+    *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}
+    .btn:hover{transform:none}
+  }
 </style>
 </head>
-<body>
+<body id="top">
 
-<nav>
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<nav aria-label="Primary">
   <div class="wrap">
-    <a class="logo" href="#">sai<span>.</span>bazar</a>
+    <a class="logo" href="#top">sai<span aria-hidden="true">.</span>bazar</a>
     <ul>
       <li><a href="#about">About</a></li>
       <li><a href="#experience">Experience</a></li>
@@ -84,59 +125,66 @@
 </nav>
 
 <header>
-  <div class="grid-bg"></div>
+  <div class="grid-bg" aria-hidden="true"></div>
   <div class="wrap" style="position:relative">
     <p class="kicker">// CS + ECE @ Rutgers University–New Brunswick</p>
     <h1>Sai Nimish Bazar</h1>
-    <p class="lead">I build where <b>software meets hardware</b> — from iOS apps to digital logic. Currently exploring <b>embedded systems</b> and <b>digital design</b>, and looking for <b>Summer 2027 internships</b>.</p>
+    <p class="lead">I build where <strong>software meets hardware</strong> — from iOS apps to digital logic. Currently exploring <strong>embedded systems</strong> and <strong>digital design</strong>, and looking for <strong>Summer 2027 internships</strong>.</p>
     <div class="btns">
       <a class="btn primary" href="#projects">See my work</a>
-      <a class="btn" href="https://github.com/SaiNimishBazar" target="_blank" rel="noopener">GitHub</a>
-      <a class="btn" href="https://www.linkedin.com/in/sainimishbazar/" target="_blank" rel="noopener">LinkedIn</a>
-      <!-- To add a resume button: put resume.pdf in this repo and uncomment the next line -->
-      <!-- <a class="btn" href="resume.pdf" target="_blank">Resume</a> -->
+      <!-- TODO: Add resume.pdf to the repo root so this button opens your resume -->
+      <a class="btn" href="resume.pdf" target="_blank" rel="noopener noreferrer">Resume</a>
+      <a class="btn" href="https://github.com/SaiNimishBazar" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="https://www.linkedin.com/in/sainimishbazar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
 </header>
 
+<main id="main">
 <section id="about">
   <div class="wrap">
-    <h2><span class="n">01</span> About</h2>
+    <h2><span class="n" aria-hidden="true">01</span> About</h2>
     <div class="about">
       <div>
         <p>I'm a second-year student at Rutgers studying Computer Science and Electrical &amp; Computer Engineering. My coursework spans data structures, discrete mathematics, digital logic design and calculus, backed by hands-on lab work.</p>
         <p>Through Rutgers' ID3EA program I've worked on team-based design projects, and I like the moment when code and circuits come together. I'm looking for internships or research where I can grow in software, embedded or hardware engineering.</p>
       </div>
-      <div class="facts">
-        <div><span>School</span><span>Rutgers–New Brunswick</span></div>
-        <div><span>Majors</span><span>CS · ECE</span></div>
-        <div><span>Graduation</span><span>May 2028</span></div>
-        <div><span>Based in</span><span>Edison, NJ</span></div>
-        <div><span>Open to</span><span>Internships · Research</span></div>
-      </div>
+      <dl class="facts">
+        <div><dt>School</dt><dd>Rutgers–New Brunswick</dd></div>
+        <div><dt>Majors</dt><dd>CS · ECE</dd></div>
+        <div><dt>Graduation</dt><dd>May 2028</dd></div>
+        <div><dt>Based in</dt><dd>New Brunswick, NJ</dd></div>
+        <div><dt>Open to</dt><dd>Internships · Research</dd></div>
+      </dl>
     </div>
   </div>
 </section>
 
 <section id="experience">
   <div class="wrap">
-    <h2><span class="n">02</span> Experience</h2>
-    <div class="card">
+    <h2><span class="n" aria-hidden="true">02</span> Experience</h2>
+    <article class="card">
       <div class="card-top"><h3>Web Developer · OpenHacks Collective</h3><span class="meta">Aug 2025 – Dec 2025 · Remote</span></div>
-      <!-- Add 2–3 bullets on what Sai built here, with tools and results, e.g. "Built X with Y, used by Z" -->
       <p>Web development for OpenHacks Collective, a California-based hacker community.</p>
-    </div>
-    <div class="card">
-      <div class="card-top"><h3>ID3EA Program · Rutgers School of Engineering</h3><span class="meta">Rutgers NB</span></div>
+      <ul>
+        <li>Built and maintained responsive hackathon websites (including openhacks.ai event and application pages) using Next.js, React, and Tailwind CSS</li>
+        <li>Implemented mobile-first layouts and accessible UI components, collaborating with the team on content and design updates</li>
+        <li>Coordinated event outreach with student communities, sponsors, and partner organizations</li>
+      </ul>
+      <!-- TODO: Add a measurable result above if you have one (e.g., registrations, attendees, or page load improvement) -->
+    </article>
+    <article class="card">
+      <!-- TODO: Confirm or update the role title below if you held a specific team role in ID3EA I & II -->
+      <div class="card-top"><h3>Student Engineer · ID3EA Program, Rutgers School of Engineering</h3><span class="meta">Sep 2024 – May 2025 · New Brunswick, NJ</span></div>
       <p>Team-based engineering design projects with hands-on lab work.</p>
-    </div>
+    </article>
   </div>
 </section>
 
 <section id="projects">
   <div class="wrap">
-    <h2><span class="n">03</span> Projects</h2>
-    <div class="card">
+    <h2><span class="n" aria-hidden="true">03</span> Projects</h2>
+    <article class="card">
       <div class="card-top"><h3>RU Eats</h3><span class="meta">HackRU Fall 2025 · Solo</span></div>
       <p>A SwiftUI iOS app that helps Rutgers students find food around the New Brunswick campus, built solo in a weekend.</p>
       <ul>
@@ -145,36 +193,66 @@
         <li>Tab-based app with Explore, Discover and Profile screens</li>
       </ul>
       <div class="tags"><span class="tag">Swift</span><span class="tag">SwiftUI</span><span class="tag">Firebase Auth</span><span class="tag">Google Maps SDK</span><span class="tag">iOS</span></div>
-      <div class="links"><a href="https://github.com/SaiNimishBazar/ru-eats" target="_blank" rel="noopener">Code →</a></div>
-    </div>
-    <!-- Copy the card above for each new project -->
+      <div class="links"><a href="https://github.com/SaiNimishBazar/ru-eats" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">→</span></a></div>
+    </article>
+
+    <!-- TODO: Project Slot 1 — uncomment and fill in when ready (e.g., Break Free Web App once published on GitHub)
+    <article class="card">
+      <div class="card-top"><h3>Project Title</h3><span class="meta">Term / Year · Solo or Team</span></div>
+      <p>One-sentence summary of what the project does and who it's for.</p>
+      <ul>
+        <li>Key technical feature or architecture detail</li>
+        <li>Key implementation detail or measurable outcome</li>
+      </ul>
+      <div class="tags"><span class="tag">Tech 1</span><span class="tag">Tech 2</span><span class="tag">Tech 3</span></div>
+      <div class="links"><a href="https://github.com/SaiNimishBazar/REPO-NAME" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">→</span></a></div>
+    </article>
+    -->
+
+    <!-- TODO: Project Slot 2 — uncomment and fill in when ready (e.g., an ECE, embedded, or digital design project)
+    <article class="card">
+      <div class="card-top"><h3>Project Title</h3><span class="meta">Term / Year · Solo or Team</span></div>
+      <p>One-sentence summary of what the project does and what problem it solves.</p>
+      <ul>
+        <li>Key hardware/software design detail</li>
+        <li>Testing, simulation, or verification result</li>
+      </ul>
+      <div class="tags"><span class="tag">Tech 1</span><span class="tag">Tech 2</span><span class="tag">Tech 3</span></div>
+      <div class="links"><a href="https://github.com/SaiNimishBazar/REPO-NAME" target="_blank" rel="noopener noreferrer">Code <span aria-hidden="true">→</span></a></div>
+    </article>
+    -->
   </div>
 </section>
 
 <section id="skills">
   <div class="wrap">
-    <h2><span class="n">04</span> Skills</h2>
+    <h2><span class="n" aria-hidden="true">04</span> Skills</h2>
     <div class="skills">
-      <div class="card"><h4>Languages</h4><div class="tags"><span class="tag">Java</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Swift</span><span class="tag">HTML/CSS</span></div></div>
-      <div class="card"><h4>Hardware</h4><div class="tags"><span class="tag">Digital Logic Design</span><span class="tag">Lab work</span></div></div>
-      <div class="card"><h4>Frameworks &amp; tools</h4><div class="tags"><span class="tag">SwiftUI</span><span class="tag">Firebase</span><span class="tag">Xcode</span><span class="tag">Git</span></div></div>
-      <div class="card"><h4>Foundations</h4><div class="tags"><span class="tag">Data Structures</span><span class="tag">Discrete Math</span><span class="tag">Calculus</span></div></div>
+      <div class="card"><h3>Languages</h3><div class="tags"><span class="tag">Java</span><span class="tag">C++</span><span class="tag">Python</span><span class="tag">Swift</span><span class="tag">HTML/CSS</span></div></div>
+      <div class="card">
+        <h3>Hardware</h3>
+        <!-- TODO: Add any lab instruments or HDL tools you want listed (e.g., Oscilloscope, Multimeter, Breadboarding, Verilog) -->
+        <div class="tags"><span class="tag">Digital Logic Design</span><span class="tag">LTspice</span><span class="tag">RISC-V (WebRISC-V)</span></div>
+      </div>
+      <div class="card"><h3>Frameworks &amp; tools</h3><div class="tags"><span class="tag">SwiftUI</span><span class="tag">Firebase</span><span class="tag">Xcode</span><span class="tag">Git</span></div></div>
+      <div class="card"><h3>Foundations</h3><div class="tags"><span class="tag">Data Structures</span><span class="tag">Discrete Math</span><span class="tag">Calculus</span></div></div>
     </div>
   </div>
 </section>
 
 <section id="contact" class="contact">
   <div class="wrap">
-    <h2 style="justify-content:center"><span class="n">05</span> Get in touch</h2>
+    <h2 style="justify-content:center"><span class="n" aria-hidden="true">05</span> Get in touch</h2>
     <p>I'm looking for internship and research opportunities for Summer 2027. The fastest way to reach me is email or LinkedIn.</p>
     <div class="btns">
       <a class="btn primary" href="mailto:bazarsainimish29@gmail.com">bazarsainimish29@gmail.com</a>
-      <a class="btn" href="https://www.linkedin.com/in/sainimishbazar/" target="_blank" rel="noopener">LinkedIn</a>
+      <a class="btn" href="https://www.linkedin.com/in/sainimishbazar/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
     </div>
   </div>
 </section>
+</main>
 
-<footer>© <span id="y"></span> Sai Nimish Bazar · Built with HTML &amp; CSS, hosted on GitHub Pages</footer>
+<footer>© <span id="y">2026</span> Sai Nimish Bazar · Built with HTML &amp; CSS, hosted on GitHub Pages</footer>
 <script>document.getElementById('y').textContent=new Date().getFullYear()</script>
 </body>
 </html>
